@@ -1,4 +1,5 @@
 type: embed
+hidden: true
 issues: Guardian for more info
 title: "Guardian" error code
 color: failure
