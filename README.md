@@ -39,3 +39,37 @@ type: text
 
 Test
 ```
+
+## Type: Issue Only
+The `issue-only` tag type is never sent as a tag, it is only used as an automatic response to an issue (see [Issue responses](#issue-responses) below). `aliases` and `image` are ignored for this type, and `issues` is required.
+
+```markdown
+type: issue-only
+issues: Connection timed out
+
+---
+
+The Geyser instance cannot connect to your Java server.
+```
+
+## Issue responses
+Any tag can list `issues`, text that the bot looks for in logs, dumps, pasted errors and screenshots (read with OCR). When one is found, the bot replies with the tag content as a fix. Separate multiple triggers with `||`.
+
+- `title` is used as the heading of the response, it defaults to the first trigger if not set.
+- Matching ignores case and quotes (`"`, `'` and the curly quotes OCR sometimes produces).
+- A trigger ending in a number only matches that whole number, so `code-1` does not match `code-13`.
+
+```markdown
+type: embed
+hidden: true
+issues: InitialConnection-1||Connection-1
+title: "NetherNet" error code
+color: failure
+
+---
+
+The client cannot connect to the server because it has no internet connection.
+```
+
+## Hidden tags
+Add `hidden: true` to any tag to leave it out of the `/tags` list and tag autocomplete. It can still be used by name, and still works as an issue response. This is useful for tags that only exist as issue responses, such as the error code tags in `disconnect`.
